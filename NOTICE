@@ -1,0 +1,10 @@
+uad36-mismo-xml-gate
+Copyright 2026 TOKQOR Systems
+
+This product includes software developed for deterministic Fannie Mae / Freddie Mac
+UAD 3.6 & UCD MISMO v3.6 Mortgage Appraisal XML, C1-C6/Q1-Q6 Rating, Comparable Sales
+Adjustment, and GSE Cardinality validation.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) and subject to
+commercial enterprise terms for organizations >=200 employees or >=$10M ARR
+(see LICENSE-COMMERCIAL.md).
