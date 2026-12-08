@@ -8,10 +8,10 @@ import json
 from pathlib import Path
 
 from tests.unit.test_uad_rules import VALID_UAD36_XML
-from uad36_mismo_xml_gate.cli import main as cli_main
-from uad36_mismo_xml_gate.engine import validate_uad36_xml
-from uad36_mismo_xml_gate.license_guard import check_license_status, create_license_key
-from uad36_mismo_xml_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from mismo_gate.cli import main as cli_main
+from mismo_gate.engine import validate_uad36_xml
+from mismo_gate.license_guard import check_license_status, create_license_key
+from mismo_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

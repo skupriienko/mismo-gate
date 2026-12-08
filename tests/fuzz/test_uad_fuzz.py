@@ -5,8 +5,8 @@ from __future__ import annotations
 import random
 import string
 
-from uad36_mismo_xml_gate.engine import validate_uad36_xml
-from uad36_mismo_xml_gate.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from mismo_gate.engine import validate_uad36_xml
+from mismo_gate.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_xxe_doctype_rejected() -> None:

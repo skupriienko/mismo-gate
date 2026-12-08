@@ -1,8 +1,8 @@
-# Commercial License — uad36-mismo-xml-gate
+# Commercial License — mismo-gate
 
 ## Dual-Licensing Summary
 
-`uad36-mismo-xml-gate` is available under two licensing models:
+`mismo-gate` is available under two licensing models:
 
 1. **Community / Small-Organization Tier (Free)**
    - Available at no charge under the Apache License 2.0 for individuals, open-source projects,
@@ -16,7 +16,7 @@
      without any network call-home or telemetry.
    - Key format: `UAD36-ENT-V1.<base64url_payload>.<hmac_sha256_hex>`
    - Set via environment variable `UAD36_MISMO_XML_GATE_LICENSE_KEY` or `--license-key` CLI
-     flag, or stored at `~/.config/uad36-mismo-xml-gate/license.key`.
+     flag, or stored at `~/.config/mismo-gate/license.key`.
 
 ## Offline Verification Guarantees
 

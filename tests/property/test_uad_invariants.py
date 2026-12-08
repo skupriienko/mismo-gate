@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 
 from tests.unit.test_uad_rules import VALID_UAD36_XML
-from uad36_mismo_xml_gate.engine import check_comparable_adjustments, validate_uad36_xml
+from mismo_gate.engine import check_comparable_adjustments, validate_uad36_xml
 
 
 def test_property_receipt_determinism() -> None:

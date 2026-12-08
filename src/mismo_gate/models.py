@@ -1,4 +1,4 @@
-"""Data models for uad36-mismo-xml-gate."""
+"""Data models for mismo-gate."""
 
 from __future__ import annotations
 

@@ -3,11 +3,11 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "uad36-mismo-xml-gate"
-version = "0.1.0"
-description = "Deterministic Fannie Mae / Freddie Mac UAD 3.6 & UCD MISMO v3.6 Mortgage Appraisal XML, C1-C6/Q1-Q6 Rating, Comparable Sales Adjustment & GSE Cardinality Gate."
+name = "mismo-gate"
+version = "0.1.1"
+description = "Reject bad Fannie Mae / Freddie Mac UAD 3.6 & UCD MISMO v3.6 appraisal XML before GSE submission—deterministic C1-C6/Q1-Q6, comp adjustment, and cardinality gate."
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
@@ -22,9 +22,13 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/mismo-gate"
+Repository = "https://github.com/skupriienko/mismo-gate"
+
 [project.scripts]
-uad36-mismo-xml-gate = "uad36_mismo_xml_gate.cli:main"
-uad36-mismo-xml-gate-mcp = "uad36_mismo_xml_gate.mcp_server:main"
+mismo-gate = "mismo_gate.cli:main"
+mismo-gate-mcp = "mismo_gate.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -46,3 +50,7 @@ strict = true
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/mismo_gate/"]
+tests_dir = ["tests/"]

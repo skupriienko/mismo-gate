@@ -1,9 +1,9 @@
 ---
-name: uad36-mismo-xml-gate
+name: mismo-gate
 description: Deterministic Fannie Mae / Freddie Mac UAD 3.6 & UCD MISMO v3.6 Mortgage Appraisal XML, C1-C6/Q1-Q6 Rating, Comparable Sales Adjustment & GSE Cardinality Gate.
 ---
 
-# uad36-mismo-xml-gate
+# mismo-gate
 
 Validate Fannie Mae / Freddie Mac UAD 3.6 & UCD MISMO v3.6 mortgage appraisal XML files, C1-C6/Q1-Q6 ratings, comparable sales net/gross adjustments, and GSE cardinality with zero runtime dependencies.
 
@@ -11,16 +11,16 @@ Validate Fannie Mae / Freddie Mac UAD 3.6 & UCD MISMO v3.6 mortgage appraisal XM
 
 ```bash
 # Validate a UAD 3.6 / MISMO v3.6 appraisal XML
-uad36-mismo-xml-gate validate appraisal.xml --format json
+mismo-gate validate appraisal.xml --format json
 
 # Check C1-C6 condition and Q1-Q6 quality ratings
-uad36-mismo-xml-gate check-ratings --condition C3 --quality Q3
+mismo-gate check-ratings --condition C3 --quality Q3
 
 # Evaluate comparable sale adjustment arithmetic and 15%/25% GSE thresholds
-uad36-mismo-xml-gate check-comp --sale-price 450000 --adjusted-price 465000 --net-adj 15000 --gross-adj 35000
+mismo-gate check-comp --sale-price 450000 --adjusted-price 465000 --net-adj 15000 --gross-adj 35000
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-uad36-mismo-xml-gate-mcp
+mismo-gate-mcp
 ```
 
 ## Deterministic Rules

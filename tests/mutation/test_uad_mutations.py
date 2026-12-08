@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from tests.unit.test_uad_rules import VALID_UAD36_XML
-from uad36_mismo_xml_gate.engine import validate_uad36_xml
+from mismo_gate.engine import validate_uad36_xml
 
 
 def test_mutation_wrong_mismo_version_triggers_card_02() -> None:

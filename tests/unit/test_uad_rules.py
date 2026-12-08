@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from uad36_mismo_xml_gate.engine import (
+from mismo_gate.engine import (
     check_comparable_adjustments,
     validate_condition_rating,
     validate_quality_rating,

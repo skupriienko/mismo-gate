@@ -1,4 +1,4 @@
-"""CLI entrypoint for uad36-mismo-xml-gate."""
+"""CLI entrypoint for mismo-gate."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from .license_guard import check_license_status
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="uad36-mismo-xml-gate",
+        prog="mismo-gate",
         description="Fannie Mae / Freddie Mac UAD 3.6 & UCD MISMO v3.6 Appraisal Gate",
     )
     sub = parser.add_subparsers(dest="command", required=True)

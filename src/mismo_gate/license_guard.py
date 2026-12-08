@@ -1,4 +1,4 @@
-"""Offline commercial/community license guard for uad36-mismo-xml-gate."""
+"""Offline commercial/community license guard for mismo-gate."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from typing import Any
 
 KEY_PREFIX = "UAD36-ENT-V1"
 ENV_LICENSE_KEY = "UAD36_MISMO_XML_GATE_LICENSE_KEY"
-ENV_LICENSE_SECRET = "UAD36_MISMO_XML_GATE_HMAC_SECRET"
-DEFAULT_PUBLIC_VERIFY_SECRET = "uad36-mismo-xml-gate-offline-v1-hmac-key"
+ENV_LICENSE_SECRET = "MISMO_GATE_HMAC_SECRET"
+DEFAULT_PUBLIC_VERIFY_SECRET = "mismo-gate-offline-v1-hmac-key"
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,7 +41,7 @@ class LicenseStatus:
 
 def default_license_path() -> Path:
     """Return the default user-level license file path."""
-    return Path.home() / ".config" / "uad36-mismo-xml-gate" / "license.key"
+    return Path.home() / ".config" / "mismo-gate" / "license.key"
 
 
 def _b64url_encode(raw: bytes) -> str:
