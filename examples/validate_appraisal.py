@@ -72,11 +72,11 @@ def main() -> None:
     report = validate_uad36_xml(SAMPLE_UAD36_XML)
     print(f"valid={report.valid} errors={report.error_count} warnings={report.warning_count}")
     print(f"receipt_sha256={report.receipt_sha256}")
-    assert report.valid, f"Expected valid report, got findings: {report.findings}"
+    assert report.valid, f"Expected valid report, got findings: {report.findings}"  # noqa: S101
 
     verified = verify_canonical_receipt(SAMPLE_UAD36_XML, report.receipt_sha256)
     print(f"receipt_verified={verified}")
-    assert verified
+    assert verified  # noqa: S101
 
     comp_check = check_comparable_adjustments(
         sale_price=450000.0,

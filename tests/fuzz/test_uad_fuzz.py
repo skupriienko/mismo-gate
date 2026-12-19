@@ -31,9 +31,11 @@ def test_fuzz_random_malformed_xml_never_crashes() -> None:
 
 
 def test_fuzz_mcp_oversized_payload_guard() -> None:
-    oversized = '{"jsonrpc":"2.0","id":1,"method":"ping","params":{"pad":"' + (
-        "A" * (MAX_PAYLOAD_BYTES + 64)
-    ) + '"}}'
+    oversized = (
+        '{"jsonrpc":"2.0","id":1,"method":"ping","params":{"pad":"'
+        + ("A" * (MAX_PAYLOAD_BYTES + 64))
+        + '"}}'
+    )
     resp = handle_raw_line(oversized)
     assert resp is not None
     assert resp["error"]["code"] == -32600

@@ -11,7 +11,7 @@ license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
-    { name = "TOKQOR Systems" }
+    { name = "Serhii Kupriienko" }
 ]
 keywords = ["uad36", "mismo", "ucd", "fannie-mae", "freddie-mac", "appraisal", "mcp"]
 classifiers = [

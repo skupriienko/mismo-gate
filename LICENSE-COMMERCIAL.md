@@ -22,4 +22,4 @@
 
 - Zero network requests, zero phone-home, zero telemetry.
 - Deterministic offline HMAC-SHA256 verification via `license_guard.py`.
-- Contact: licensing@tokqor.example
+- Contact: 61395455+skupriienko@users.noreply.github.com

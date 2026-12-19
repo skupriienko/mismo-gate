@@ -36,12 +36,62 @@ VALID_QUALITY_RATINGS: frozenset[str] = frozenset({"Q1", "Q2", "Q3", "Q4", "Q5",
 VALID_GSE_INVESTORS: frozenset[str] = frozenset({"FNMA", "FHLMC", "FANNIE_MAE", "FREDDIE_MAC"})
 US_STATES: frozenset[str] = frozenset(
     {
-        "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
-        "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
-        "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-        "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
-        "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
-        "DC", "PR", "VI", "GU", "AS", "MP",
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY",
+        "DC",
+        "PR",
+        "VI",
+        "GU",
+        "AS",
+        "MP",
     }
 )
 POSTAL_RE = re.compile(r"^\d{5}(?:-\d{4})?$")
@@ -87,9 +137,7 @@ def check_comparable_adjustments(
         "net_pct": round(net_pct * 100.0, 2),
         "gross_pct": round(gross_pct * 100.0, 2),
         "error": (
-            None
-            if arithmetic_ok
-            else f"Adjusted price {adjusted_price:.2f} != {expected_adj:.2f}"
+            None if arithmetic_ok else f"Adjusted price {adjusted_price:.2f} != {expected_adj:.2f}"
         ),
     }
 
@@ -168,16 +216,15 @@ def parse_uad36_xml(xml_text: str) -> UadAppraisalDocument:
     lowered = xml_text.lower()
     if "<!doctype" in lowered or "<!entity" in lowered:
         raise ValueError("XML DOCTYPE and ENTITY declarations are forbidden (XXE guard)")
-    root = ET.fromstring(xml_text)
+    root = ET.fromstring(xml_text)  # nosec B314
     root_name = _local_name(root.tag)
     if root_name not in {"MESSAGE", "UadAppraisalReport", "DEAL"}:
         raise ValueError(
             f"Unsupported root element '{root_name}' (expected MESSAGE/UadAppraisalReport)"
         )
 
-    mismo_ver = (
-        root.attrib.get("MISMOReferenceModelIdentifier")
-        or _desc_text(root, "MISMOReferenceModelIdentifier")
+    mismo_ver = root.attrib.get("MISMOReferenceModelIdentifier") or _desc_text(
+        root, "MISMOReferenceModelIdentifier"
     )
     appraisal_id = _desc_text(root, "AppraisalIdentifier") or _desc_text(root, "LoanIdentifier")
     effective_date = _desc_text(root, "ValuationEffectiveDate") or _desc_text(root, "EffectiveDate")
